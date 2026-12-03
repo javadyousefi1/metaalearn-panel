@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import {Tag, Avatar, Tooltip, Input, Button} from 'antd';
-import { Home, UserCircle, ShieldCheck, UserCog, Copy, BookOpen, PhoneForwarded } from 'lucide-react';
+import {Tag, Avatar, Tooltip, Input, Button, Popconfirm} from 'antd';
+import { Home, UserCircle, ShieldCheck, UserCog, Copy, BookOpen, PhoneForwarded, LogIn } from 'lucide-react';
 import { SearchOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import { PageHeader, DataTable } from '@/components/common';
@@ -27,7 +27,7 @@ export const UsersPage: React.FC = () => {
   const [selectedUserForSwapPhone, setSelectedUserForSwapPhone] = useState<{ id: string; name: string; phoneNumber: string } | null>(null);
 
   // Initialize exchange token hook
-  const { exchangeToken, isExchanging } = useExchangeToken();
+  const { exchangeToken, isExchanging, loginAsUser, isLoggingInAsUser } = useExchangeToken();
 
   // Initialize filters
   const {
@@ -241,7 +241,7 @@ export const UsersPage: React.FC = () => {
       title: 'عملیات',
       key: 'actions',
       align: 'center',
-      width: 200,
+      width: 230,
       render: (_: any, record: UserListItem) => (
         <div className="flex items-center justify-center gap-3">
           <Tooltip title="احراز هویت">
@@ -285,6 +285,22 @@ export const UsersPage: React.FC = () => {
               <Copy size={20} />
             </button>
           </Tooltip>
+          <Popconfirm
+            title="ورود به جای کاربر"
+            description="توکن این کاربر جایگزین توکن شما می‌شود و صفحه رفرش خواهد شد. ادامه می‌دهید؟"
+            okText="بله"
+            cancelText="خیر"
+            onConfirm={() => loginAsUser(record.id)}
+          >
+            <Tooltip title="ورود به جای کاربر">
+              <button
+                disabled={isLoggingInAsUser}
+                className="hover:text-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <LogIn size={20} />
+              </button>
+            </Tooltip>
+          </Popconfirm>
         </div>
       ),
     },
